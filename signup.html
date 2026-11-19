@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | DARA GYM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DARA GYM</h1>
+        <p>Start Your Fitness Journey</p>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="login.html">Login</a> |
+            <a href="signup.html">Sign Up</a> |
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section>
+            <h2>Join the DARA Community</h2>
+            <img src="images/signup.jpg" alt="Fitness training" class="page-image">
+        </section>
+        <section>
+            <h2>Create Your Account</h2>
+            <p>Fill out the form below to join DARA GYM.</p>
+
+            <form id="signupForm">
+                <label for="fullName">Full Name:</label>
+                <br>
+                <input type="text" id="fullName" name="fullName" required>
+
+                <br><br>
+
+                <label for="email">Email Address:</label>
+                <br>
+                <input type="email" id="email" name="email" required>
+
+                <br><br>
+
+                <label for="password">Password:</label>
+                <br>
+                <input type="password" id="password" name="password" minlength="6" required>
+
+                <br><br>
+
+                <label for="confirmPassword">
+                    Confirm Password:
+                </label>
+                <br>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+                <br><br>
+
+                <label for="membership">Membership Plan:</label>
+                <br>
+                <select id="membership" name="membership" required>
+                    <option value="">Select a plan</option>
+                    <option value="Basic">Basic - 150 SAR</option>
+                    <option value="Standard">Standard - 400 SAR</option>
+                    <option value="Premium">Premium - 1200 SAR</option>
+                </select>
+
+                <br><br>
+
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    I agree to the Terms and Conditions
+                </label>
+
+                <br><br>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p id="signupMessage"></p>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login Here</a>
+            </p>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>© 2026 DARA GYM. All Rights Reserved.</p>
+    </footer>
+
+    <script src="signup.js"></script>
+
+</body>
+
+</html>
