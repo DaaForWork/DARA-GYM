@@ -46,12 +46,28 @@
             <h2>Explore DARA GYM</h2>
             <p>Click the image to learn more about us.</p>
 
-            <img src="images/gym.jpg" alt="DARA Gym equipment" usemap="#gymmap" class="gym-image">
-
+            <img id="gymImage" src="images/gym.jpg" alt="DARA Gym equipment" usemap="#gymmap" class="gym-image">
 
             <map name="gymmap">
                 <area shape="default" href="about.html" alt="Learn more about DARA GYM">
             </map>
+
+            <button type="button" onclick="changeGymImage()">
+                Change Gym Image
+            </button>
+
+            <button type="button" onclick="changeTextColor()">
+                Change Text Color
+            </button>
+
+            <button type="button" onclick="toggleGymInfo()">
+                Show / Hide Gym Info
+            </button>
+
+            <p id="extraInfo" style="display: none;">
+                DARA GYM offers modern equipment, flexible
+                membership plans, and a comfortable workout environment.
+            </p>
 
         </section>
 
@@ -110,10 +126,10 @@
         <p>© 2026 DARA GYM. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
-    
-<script>
-  console.log("Welcome to DARA GYM!");
-</script>
+
+    <script>
+        console.log("Welcome to DARA GYM!");
+    </script>
 
 </body>
 
