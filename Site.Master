@@ -1,0 +1,56 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="DARA_GYM.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DARA GYM | <%: Page.Title %></title>
+<link rel="stylesheet" href="style.css?v=2" />
+
+<style>
+    body > form {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+</style></head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+        <header>
+            <h1>DARA GYM</h1>
+            <p>Your Fitness Journey Starts Here</p>
+
+            <nav>
+        <a href="Default.aspx">Home</a> |
+        <a href="Login.aspx">Login</a> |
+        <a href="Signup.aspx">Sign Up</a> |
+        <a href="About.aspx">About Us</a> |
+        <a href="Membership.aspx">My Membership</a>
+    </nav>
+        </header>
+
+        <hr />
+
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <hr />
+
+        <footer>
+            <p>© 2026 DARA GYM. All Rights Reserved.</p>
+        </footer>
+
+    </form>
+
+</body>
+
+</html>
