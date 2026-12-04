@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Security.Cryptography;
+using System.Web;
 
 namespace DARA_GYM
 {
@@ -10,6 +11,16 @@ namespace DARA_GYM
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                HttpCookie userCookie = Request.Cookies["DaraGymUser"];
+
+                if (userCookie != null)
+                {
+                    lblMessage.Text = "Welcome back, " +
+                        Server.HtmlEncode(Server.UrlDecode(userCookie.Value)) + "!";
+                }
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -55,7 +66,12 @@ namespace DARA_GYM
                                 {
                                     Session["MemberID"] = reader["MemberID"];
                                     Session["FullName"] = reader["FullName"].ToString();
-
+                                    HttpCookie userCookie = new HttpCookie("DaraGymUser");
+                                    userCookie.Value = Server.UrlEncode(Session["FullName"].ToString());
+                                    userCookie.Expires = DateTime.Now.AddDays(7);
+                                    userCookie.HttpOnly = true;
+                                    userCookie.Secure = Request.IsSecureConnection;
+                                    Response.Cookies.Add(userCookie);
                                     Response.Redirect("Membership.aspx");
                                     return;
                                 }
